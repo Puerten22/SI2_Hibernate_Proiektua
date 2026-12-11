@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Erregistratu</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria orria-estua">
+        <h:form id="registerForm">
+            <h1>Erregistratu</h1>
+
+            <div class="eremu-taldea">
+                <h:outputLabel for="erabiltzailea" value="Erabiltzaile korreoa:" styleClass="eremu-etiketa" />
+                <h:inputText id="erabiltzailea" value="#{RegisterBean.erab}" />
+            </div>
+
+            <div class="eremu-taldea">
+                <h:outputLabel for="izena" value="Izena:" styleClass="eremu-etiketa" />
+                <h:inputText id="izena" value="#{RegisterBean.izena}" />
+            </div>
+
+            <div class="eremu-taldea">
+                <h:outputLabel for="pasahitza" value="Pasahitza:" styleClass="eremu-etiketa" />
+                <h:inputSecret id="pasahitza" value="#{RegisterBean.pass}" />
+            </div>
+
+            <div class="eremu-taldea">
+                <h:outputLabel for="pasahitza2" value="Pasahitza errepikatu:" styleClass="eremu-etiketa" />
+                <h:inputSecret id="pasahitza2" value="#{RegisterBean.pass2}" />
+            </div>
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Erregistratu"
+                                 icon="pi pi-user-plus"
+                                 action="#{RegisterBean.register}"
+                                 ajax="false"
+                                 styleClass="botoi-berdea" />
+            </div>
+
+            <p:messages styleClass="mezu-errorea-soila" escape="false" />
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Atzera"
+                                 icon="pi pi-arrow-left"
+                                 action="index?faces-redirect=true"
+                                 immediate="true"
+                                 ajax="false" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

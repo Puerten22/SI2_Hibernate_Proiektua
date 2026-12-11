@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Gogokoak</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria">
+        <h:form id="gogokoForm">
+            <h1>
+                <i class="pi pi-heart" style="font-size: 1em; margin-right: 0.45rem;"></i>
+                Nire Gogoko Produktuak
+            </h1>
+
+            <p:dataTable id="gogokoTaula"
+                         value="#{gogokoBean.gogokoak}"
+                         var="g"
+                         emptyMessage="Ez duzu produkturik gogokoetan.">
+
+                <p:column headerText="Izenburua">
+                    <h:outputText value="#{gogokoBean.produktuaEremua(g.produktuaId, 'getTitle', 'getIzena')}" />
+                </p:column>
+
+                <p:column headerText="Deskribapena">
+                    <h:outputText value="#{gogokoBean.produktuaEremua(g.produktuaId, 'getDescription', 'getDeskribapena')}" />
+                </p:column>
+
+                <p:column headerText="Prezioa (€)">
+                    <h:outputText value="#{gogokoBean.produktuaEremua(g.produktuaId, 'getPrice', 'getPrezioa')} €" />
+                </p:column>
+
+                <p:column headerText="Egoera">
+                    <h:outputText value="Eskuragarri"
+                                  styleClass="egoera-eskuragarri"
+                                  rendered="#{not gogokoBean.erositaDago(g.produktuaId)}" />
+                    <h:outputText value="Salduta (beste batek erosi du)"
+                                  styleClass="egoera-salduta"
+                                  rendered="#{gogokoBean.erositaDago(g.produktuaId)}" />
+                </p:column>
+
+                <p:column headerText="Ekintzak">
+                    <p:commandButton value="Kendu"
+                                     icon="pi pi-trash"
+                                     action="#{gogokoBean.kendu(g)}"
+                                     update="gogokoTaula"
+                                     styleClass="botoi-gorria" />
+                </p:column>
+            </p:dataTable>
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Itzuli profilera"
+                                 icon="pi pi-arrow-left"
+                                 action="profila?faces-redirect=true"
+                                 ajax="false" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

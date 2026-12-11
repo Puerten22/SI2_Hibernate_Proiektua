@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Market</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria orria-estua">
+        <h:form id="indexForm">
+            <h1>Market26</h1>
+            <p class="azpititulua">Aukeratu jarraitzeko modua:</p>
+
+            <div class="botoi-taldea-bertikala">
+                <div class="botoi-taldea" style="margin: 0;">
+                    <p:commandButton value="Saioa hasi"
+                                     icon="pi pi-sign-in"
+                                     action="saioahasi?faces-redirect=true"
+                                     ajax="false" />
+
+                    <p:commandButton value="Erregistratu"
+                                     icon="pi pi-user-plus"
+                                     action="erregistratu?faces-redirect=true"
+                                     ajax="false" />
+                </div>
+
+                <p:commandButton value="Identifikatu gabe jarraitu"
+                                 icon="pi pi-shopping-bag"
+                                 action="produktuakerosi?faces-redirect=true"
+                                 ajax="false" />
+                                 
+                <p:commandButton value="DATAREN bidez ESKAINTZAK BILATU"
+                				 icon="pi pi-calendar"
+                				 action="datarenarabera?faces-redirect=true"
+                				 ajax="false" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

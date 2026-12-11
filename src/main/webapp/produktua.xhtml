@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Produktuaren xehetasunak</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria orria-estua">
+        <h:form id="produktuaForm">
+            <h1>Produktuaren xehetasunak</h1>
+
+            <h:panelGroup rendered="#{ProduktuaBean.selectedSale != null}">
+                <div class="xehetasun-blokea">
+                    <div class="xehetasun-lerroa">
+                        <h:outputText value="Izenburua:" styleClass="xehetasun-etiketa" />
+                        <h:outputText value="#{ProduktuaBean.selectedSale.title}" />
+                    </div>
+
+                    <div class="xehetasun-lerroa">
+                        <h:outputText value="Deskribapena:" styleClass="xehetasun-etiketa" />
+                        <h:outputText value="#{ProduktuaBean.selectedSale.description}" />
+                    </div>
+
+                    <div class="xehetasun-lerroa">
+                        <h:outputText value="Prezioa:" styleClass="xehetasun-etiketa" />
+                        <h:outputText value="#{ProduktuaBean.selectedSale.price} €" />
+                    </div>
+
+                    <div class="xehetasun-lerroa">
+                        <h:outputText value="Egoera:" styleClass="xehetasun-etiketa" />
+                        <h:outputText value="#{ProduktuaBean.egoeraTestua}" />
+                    </div>
+
+                    <div class="xehetasun-lerroa">
+                        <h:outputText value="Argazkia:" styleClass="xehetasun-etiketa" />
+                        <br />
+                        <h:graphicImage value="#{ProduktuaBean.irudiaBase64}"
+                                        width="200"
+                                        styleClass="produktu-irudia"
+                                        rendered="#{ProduktuaBean.irudiaBase64 != null}" />
+                        <h:outputText value="Ez dago argazkirik eskuragarri."
+                                      style="font-style:italic;"
+                                      rendered="#{ProduktuaBean.irudiaBase64 == null}" />
+                    </div>
+                </div>
+
+                <h:panelGroup id="ekintzaBotoiak"
+                              rendered="#{MarketBean.logeatutakoErabiltzailea != null}"
+                              styleClass="botoi-taldea">
+                    <p:commandButton value="Erosi"
+                                     icon="pi pi-check"
+                                     action="#{ProduktuaBean.erosi}"
+                                     update="produktuaMezuak ekintzaBotoiak"
+                                     oncomplete="aldatuErroreIkonoa();"
+                                     styleClass="botoi-berdea"
+                                     rendered="#{not ProduktuaBean.selectedSale.erosita}"
+                                     onclick="return confirm('Ziur zaude produktu hau erosi nahi duzula?');" />
+
+                    <p:commandButton ariaLabel="Gogokoa"
+                                     icon="#{gogokoBean.dagoGogokoetan(ProduktuaBean.selectedSale) ? 'pi pi-heart-fill' : 'pi pi-heart'}"
+                                     action="#{gogokoBean.aldatuGogokoa(ProduktuaBean.selectedSale)}"
+                                     update="ekintzaBotoiak"
+                                     styleClass="ui-button-icon-only botoi-gogokoa #{gogokoBean.dagoGogokoetan(ProduktuaBean.selectedSale) ? 'botoi-gogoko-aktiboa' : ''}" />
+                </h:panelGroup>
+
+                <h:outputText value="Produktua erosteko saioa hasi behar duzu."
+                              style="color:gray; font-style:italic;"
+                              rendered="#{MarketBean.logeatutakoErabiltzailea == null}" />
+            </h:panelGroup>
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Atzera"
+                                 icon="pi pi-arrow-left"
+                                 action="#{ProduktuaBean.atzera}"
+                                 immediate="true"
+                                 ajax="false" />
+            </div>
+
+            <p:messages id="produktuaMezuak" styleClass="mezu-errorea-soila" escape="false" />
+
+           
+        </h:form>
+    </div>
+</h:body>
+</html>

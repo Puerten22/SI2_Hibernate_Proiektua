@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Erositako produktuak</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria">
+        <h:form id="erositakoakForm">
+            <h1>Erositako produktuak</h1>
+
+            <div class="erabiltzaile-info">
+                <i class="pi pi-envelope"></i>
+                <h:outputText value="Erabiltzailea: #{ProfilaBean.erabiltzaileKorreoa}" />
+            </div>
+
+            <p:dataTable id="erositakoTaula"
+                         value="#{ProfilaBean.erositakoProduktuak}"
+                         var="sale"
+                         emptyMessage="Oraindik ez duzu produkturik erosi.">
+
+                <p:column headerText="Izenburua">
+                    <h:outputText value="#{sale.title}" />
+                </p:column>
+
+                <p:column headerText="Deskribapena">
+                    <h:outputText value="#{sale.description}" />
+                </p:column>
+
+                <p:column headerText="Prezioa (€)">
+                    <h:outputText value="#{sale.price} €" />
+                </p:column>
+
+                <p:column headerText="Egoera">
+                    <h:outputText value="#{ProfilaBean.egoeraEtiketa(sale)}" />
+                </p:column>
+
+                <p:column headerText="Argitalpen data">
+                    <h:outputText value="#{sale.pubDate}">
+                        <f:convertDateTime pattern="yyyy-MM-dd" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Argazkia">
+                    <h:graphicImage value="#{ProfilaBean.irudiaBase64(sale)}"
+                                    width="100"
+                                    styleClass="produktu-irudia"
+                                    rendered="#{not empty ProfilaBean.irudiaBase64(sale)}" />
+                    <h:outputText value="Ez dago argazkirik"
+                                  rendered="#{empty ProfilaBean.irudiaBase64(sale)}" />
+                </p:column>
+            </p:dataTable>
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Atzera"
+                                 icon="pi pi-arrow-left"
+                                 action="profila?faces-redirect=true"
+                                 ajax="false" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

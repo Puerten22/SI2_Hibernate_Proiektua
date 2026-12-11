@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Profila</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria">
+        <h:form id="profilaForm">
+            <h1>
+                <i class="pi pi-user" style="font-size: 1em; margin-right: 0.45rem;"></i>
+                Nire profila
+            </h1>
+
+            <div class="erabiltzaile-info">
+                <i class="pi pi-envelope"></i>
+                <h:outputText value="Erabiltzailea: #{ProfilaBean.erabiltzaileKorreoa}" />
+            </div>
+
+            <p:messages id="profilaMezuak" escape="false" />
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Produktuak ikusi"
+                                 icon="pi pi-shopping-bag"
+                                 action="produktuakerosi?faces-redirect=true"
+                                 ajax="false" />
+
+                <p:commandButton value="Produktu bat salgai jarri"
+                                 icon="pi pi-plus-circle"
+                                 action="produktuaksaldu?faces-redirect=true"
+                                 ajax="false" />
+
+                <p:commandButton value="Erositako produktuak"
+                                 icon="pi pi-shopping-cart"
+                                 action="erositakoak?faces-redirect=true"
+                                 ajax="false" />
+
+                <p:commandButton value="Salgai jarri ditudan produktuak "
+                                 icon="pi pi-tag"
+                                 action="saldutakoak?faces-redirect=true"
+                                 ajax="false" />
+
+                <p:commandButton value="Gogokoak kudeatu"
+                                 icon="pi pi-heart"
+                                 action="#{gogokoBean.joanGogokoetara}"
+                                 ajax="false" />
+
+                <p:commandButton value="Saioa itxi"
+                                 icon="pi pi-sign-out"
+                                 action="#{ProfilaBean.saioaItxi}"
+                                 immediate="true"
+                                 ajax="false"
+                                 styleClass="botoi-gorria" />
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

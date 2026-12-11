@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<faces-config xmlns="https://jakarta.ee/xml/ns/jakartaee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+https://jakarta.ee/xml/ns/jakartaee/web-facesconfig_3_0.xsd"
+	version="3.0">
+
+	<navigation-rule>
+		<display-name>saioahasi.xhtml</display-name>
+		<from-view-id>/saioahasi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ok</from-outcome>
+			<to-view-id>/profila.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<display-name>saioahasi.xhtml</display-name>
+		<from-view-id>/saioahasi.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>error</from-outcome>
+			<to-view-id>/saioahasi.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+
+
+<navigation-rule>
+		<display-name>erregistratu.xhtml</display-name>
+		<from-view-id>/erregistratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>ok</from-outcome>
+			<to-view-id>/saioahasi.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	<navigation-rule>
+		<display-name>erregistratu.xhtml</display-name>
+		<from-view-id>/erregistratu.xhtml</from-view-id>
+		<navigation-case>
+			<from-outcome>error</from-outcome>
+			<to-view-id>/erregistratu.xhtml</to-view-id>
+		</navigation-case>
+	</navigation-rule>
+	
+	<navigation-rule>
+    <from-view-id>/produktuaksaldu.xhtml</from-view-id>
+    <navigation-case>
+        <from-outcome>ok</from-outcome>
+        <to-view-id>/profila.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+        <from-outcome>error</from-outcome>
+        <to-view-id>/produktuaksaldu.xhtml</to-view-id>
+    </navigation-case>
+</navigation-rule>
+
+
+
+
+<navigation-rule>
+    <from-view-id>/produktua.xhtml</from-view-id>
+    <navigation-case>
+        <from-outcome>ok</from-outcome>
+        <to-view-id>/produktuakerosi.xhtml</to-view-id>
+    </navigation-case>
+    <navigation-case>
+        <from-outcome>error</from-outcome>
+        <to-view-id>/produktua.xhtml</to-view-id>
+    </navigation-case>
+</navigation-rule>
+
+
+<navigation-rule>
+        <from-view-id>/produktuakerosi.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/produktua.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>error</from-outcome>
+            <to-view-id>/produktuakerosi.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/gogoko.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/gogoko.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>error</from-outcome>
+            <to-view-id>/gogoko.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+    
+    <navigation-rule>
+        <from-view-id>/datarenarabera.xhtml</from-view-id>
+        <navigation-case>
+            <from-outcome>ok</from-outcome>
+            <to-view-id>/produktua.xhtml</to-view-id>
+        </navigation-case>
+        <navigation-case>
+            <from-outcome>error</from-outcome>
+            <to-view-id>/datarenarabera.xhtml</to-view-id>
+        </navigation-case>
+    </navigation-rule>
+
+</faces-config>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Produktuak saldu</title>
+    <h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orria orria-estua">
+        <h:form id="salduForm" enctype="multipart/form-data">
+            <h1>Produktuak saldu</h1>
+
+            <div class="eremu-taldea">
+                <p:outputLabel for="izenburua" value="Produktuaren izenburua:" styleClass="eremu-etiketa" />
+                <p:inputText id="izenburua" value="#{SalduBean.title}" />
+            </div>
+
+            <div class="eremu-taldea">
+                <p:outputLabel for="deskribapena" value="Deskribapena:" styleClass="eremu-etiketa" />
+                <p:inputTextarea id="deskribapena" value="#{SalduBean.description}"
+                                 rows="4" cols="30" />
+            </div>
+
+            <div class="eremu-taldea">
+                <h:outputLabel for="egoera" value="Egoera:" styleClass="eremu-etiketa" />
+                <h:selectOneMenu id="egoera" value="#{SalduBean.status}">
+                    <f:selectItem itemValue="1" itemLabel="Berria" />
+                    <f:selectItem itemValue="2" itemLabel="Ia berria" />
+                    <f:selectItem itemValue="3" itemLabel="Erabilia" />
+                </h:selectOneMenu>
+            </div>
+
+            <div class="eremu-taldea">
+                <p:outputLabel for="prezioa" value="Prezioa (€):" styleClass="eremu-etiketa" />
+                <p:inputText id="prezioa" value="#{SalduBean.price}" />
+            </div>
+
+            <div class="eremu-taldea">
+                <p:outputLabel for="pubDate" value="Argitalpen data:" styleClass="eremu-etiketa" />
+                <p:datePicker id="pubDate"
+                              value="#{SalduBean.pubDate}"
+                              pattern="yyyy-MM-dd"
+                              showIcon="true"
+                              styleClass="data-lerroan" />
+            </div>
+
+            <div class="eremu-taldea">
+                <h:outputLabel for="irudia" value="Argazkia:" styleClass="eremu-etiketa" />
+                <h:inputFile id="irudia"
+                             value="#{SalduBean.imageFile}"
+                             style="display:none;"
+                             onchange="document.getElementById('salduForm:fitxategiIzena').textContent = this.files.length > 0 ? this.files[0].name : 'Ez da fitxategirik aukeratu';" />
+                <div class="botoi-taldea" style="margin-top: 0.25rem; margin-bottom: 0;">
+                    <p:commandButton type="button"
+                                     value="Argazkia aukeratu"
+                                     icon="pi pi-camera"
+                                     onclick="document.getElementById('salduForm:irudia').click();" />
+                    <h:outputText id="fitxategiIzena"
+                                  value="Ez da fitxategirik aukeratu"
+                                  style="color: #475569; font-size: 0.9rem;" />
+                </div>
+            </div>
+
+            <div class="botoi-taldea">
+                <p:commandButton value="Salgai jarri"
+                                 icon="pi pi-check"
+                                 action="#{SalduBean.createSale}"
+                                 ajax="false"
+                                 styleClass="botoi-berdea" />
+
+                <p:commandButton value="Atzera"
+                                 icon="pi pi-arrow-left"
+                                 action="profila?faces-redirect=true"
+                                 immediate="true"
+                                 ajax="false" />
+            </div>
+
+            <p:messages styleClass="mezu-errorea-soila" escape="false" />
+        </h:form>
+    </div>
+</h:body>
+</html>

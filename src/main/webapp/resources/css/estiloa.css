@@ -1,0 +1,359 @@
+:root {
+    --fondo-orria: #f8fafc;
+    --fondo-txartela: #ffffff;
+    --fondo-leuna: #f1f5f9;
+    --testu-nagusia: #0f172a;
+    --testu-bigarrena: #475569;
+    --ertza-arina: #e2e8f0;
+    --kolore-nagusia: #2563eb;
+    --kolore-nagusia-hover: #1d4ed8;
+    --kolore-gorria: #e11d48;
+    --kolore-gorria-hover: #be123c;
+    --kolore-berdea: #16a34a;
+    --kolore-berdea-hover: #15803d;
+    --itzal-leuna: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+    --erradioa-txartela: 14px;
+    --erradioa-elementua: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2.25rem 1rem;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--fondo-orria);
+    color: var(--testu-nagusia);
+    line-height: 1.55;
+}
+
+/* Edukiontzi nagusiak */
+.orria {
+    max-width: 980px;
+    margin: 0 auto;
+    background-color: var(--fondo-txartela);
+    border: 1px solid var(--ertza-arina);
+    border-radius: var(--erradioa-txartela);
+    padding: 2rem 2.25rem;
+    box-shadow: var(--itzal-leuna);
+}
+
+.orria-estua {
+    max-width: 540px;
+}
+
+/* Goiburuak eta informazio-etiketak */
+h1 {
+    margin: 0 0 1.25rem 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--testu-nagusia);
+    display: flex;
+    align-items: center;
+}
+
+h2 {
+    margin: 1.5rem 0 0.85rem 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--testu-nagusia);
+}
+
+.azpititulua {
+    margin: -0.5rem 0 1.25rem 0;
+    color: var(--testu-bigarrena);
+    font-size: 0.98rem;
+}
+
+.erabiltzaile-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background-color: var(--fondo-leuna);
+    border: 1px solid var(--ertza-arina);
+    padding: 0.45rem 0.85rem;
+    border-radius: var(--erradioa-elementua);
+    color: var(--testu-bigarrena);
+    font-size: 0.92rem;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+}
+
+/* Formularioak */
+.eremu-taldea {
+    margin-bottom: 1rem;
+}
+
+.eremu-etiketa {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--testu-nagusia);
+    margin-bottom: 0.35rem;
+}
+
+.eremu-taldea input[type="text"],
+.eremu-taldea input[type="password"] {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--erradioa-elementua);
+    font-size: 0.95rem;
+    color: var(--testu-nagusia);
+    background-color: #ffffff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eremu-taldea input[type="text"]:focus,
+.eremu-taldea input[type="password"]:focus {
+    outline: none;
+    border-color: var(--kolore-nagusia);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+/* DatePicker: testu-eremua eta egutegi-botoia beti lerro berean, elkarren ondoan */
+body .eremu-taldea .ui-datepicker,
+body .eremu-taldea .data-lerroan {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 0.45rem !important;
+}
+
+body .eremu-taldea .ui-datepicker input.ui-inputfield,
+body .eremu-taldea .data-lerroan input {
+    width: calc(100% - 3.1rem) !important;
+    max-width: calc(100% - 3.1rem) !important;
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+}
+
+body .eremu-taldea .ui-datepicker .ui-datepicker-trigger.ui-button,
+body .eremu-taldea .data-lerroan button {
+    flex: 0 0 2.65rem !important;
+    width: 2.65rem !important;
+    min-width: 2.65rem !important;
+    height: 2.65rem !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Xehetasunak */
+.xehetasun-blokea {
+    background-color: #fafbfc;
+    border: 1px solid var(--ertza-arina);
+    border-radius: var(--erradioa-elementua);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.xehetasun-lerroa {
+    margin-bottom: 0.75rem;
+}
+
+.xehetasun-lerroa:last-child {
+    margin-bottom: 0;
+}
+
+.xehetasun-etiketa {
+    font-weight: 600;
+    color: var(--testu-bigarrena);
+    margin-right: 0.4rem;
+}
+
+.produktu-irudia {
+    border-radius: var(--erradioa-elementua);
+    border: 1px solid var(--ertza-arina);
+    margin-top: 0.45rem;
+    object-fit: cover;
+}
+
+/* Botoi-taldeak */
+.botoi-taldea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+.botoi-taldea-bertikala {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* PrimeFaces botoi eta taula doikuntzak */
+body .ui-button {
+    border-radius: var(--erradioa-elementua);
+    font-weight: 500;
+}
+
+body .ui-button.botoi-berdea {
+    background: var(--kolore-berdea) !important;
+    background-image: none !important;
+    border-color: var(--kolore-berdea) !important;
+    color: #ffffff !important;
+}
+
+body .ui-button.botoi-berdea:hover,
+body .ui-button.botoi-berdea:focus {
+    background: var(--kolore-berdea-hover) !important;
+    background-image: none !important;
+    border-color: var(--kolore-berdea-hover) !important;
+    color: #ffffff !important;
+}
+
+body .ui-button.botoi-gorria {
+    background: var(--kolore-gorria) !important;
+    background-image: none !important;
+    border-color: var(--kolore-gorria) !important;
+    color: #ffffff !important;
+}
+
+body .ui-button.botoi-gorria:hover,
+body .ui-button.botoi-gorria:focus {
+    background: var(--kolore-gorria-hover) !important;
+    background-image: none !important;
+    border-color: var(--kolore-gorria-hover) !important;
+    color: #ffffff !important;
+}
+
+/* Gogokoen bihotz-botoia erdian zentratuta eta osorik ikusgai */
+body .ui-button.botoi-gogokoa {
+    width: 2.85rem !important;
+    height: 2.75rem !important;
+    min-width: 2.85rem !important;
+    min-height: 2.75rem !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: visible !important;
+}
+
+body .ui-button.botoi-gogokoa .ui-button-text {
+    display: none !important;
+}
+
+body .ui-button.botoi-gogokoa .ui-button-icon-left,
+body .ui-button.botoi-gogokoa .ui-icon,
+body .ui-button.botoi-gogokoa .pi {
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    font-size: 1.15rem !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+body .ui-button.botoi-gogoko-aktiboa {
+    background: var(--kolore-gorria) !important;
+    background-image: none !important;
+    border-color: var(--kolore-gorria) !important;
+    color: #ffffff !important;
+}
+
+body .ui-button.botoi-gogoko-aktiboa:hover,
+body .ui-button.botoi-gogoko-aktiboa:focus {
+    background: var(--kolore-gorria-hover) !important;
+    background-image: none !important;
+    border-color: var(--kolore-gorria-hover) !important;
+    color: #ffffff !important;
+}
+
+.ui-datatable {
+    margin-top: 0.75rem;
+    margin-bottom: 1.25rem;
+    border-radius: var(--erradioa-elementua);
+    overflow: hidden;
+}
+
+/* Egoerak eta mezuak */
+.egoera-salduta {
+    color: var(--kolore-gorria);
+    font-weight: 700;
+}
+
+.egoera-eskuragarri {
+    color: var(--kolore-berdea);
+    font-weight: 600;
+}
+
+/* Errore-mezu guztiak: koadrorik gabe, gorriz eta abisu-triangeluarekin */
+body .mezu-errorea,
+body .mezu-errorea-soila,
+body .mezu-errorea .ui-messages,
+body .mezu-errorea-soila .ui-messages,
+body .mezu-errorea .ui-messages-error,
+body .mezu-errorea-soila .ui-messages-error,
+body .mezu-errorea ul,
+body .mezu-errorea-soila ul,
+body .mezu-errorea li,
+body .mezu-errorea-soila li,
+body .mezu-errorea span,
+body .mezu-errorea-soila span {
+    background: none !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--kolore-gorria) !important;
+    font-size: 0.95rem !important;
+    font-weight: 600 !important;
+}
+
+body .mezu-errorea,
+body .mezu-errorea-soila {
+    display: block !important;
+    margin-top: 0.75rem !important;
+}
+
+body .mezu-errorea li,
+body .mezu-errorea-soila li {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.45rem !important;
+    margin-bottom: 0.35rem !important;
+}
+
+body .mezu-errorea .ui-messages-error-icon,
+body .mezu-errorea-soila .ui-messages-error-icon,
+body .mezu-errorea .ikono-errorea-triangelua,
+body .mezu-errorea-soila .ikono-errorea-triangelua {
+    display: none !important;
+}
+
+body .mezu-errorea li::before,
+body .mezu-errorea-soila li::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 1.1rem !important;
+    height: 1.1rem !important;
+    flex-shrink: 0 !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    background-size: contain !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e11d48' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z'/%3E%3Cline x1='12' y1='9' x2='12' y2='13'/%3E%3Cline x1='12' y1='17' x2='12.01' y2='17'/%3E%3C/svg%3E") !important;
+}

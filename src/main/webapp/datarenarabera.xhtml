@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>DATAREN bidez ESKAINTZAK BILATU</title>
+	<h:outputStylesheet name="css/estiloa.css" />
+</h:head>
+<h:body>
+	<div class="orria">
+		<h:form id="erosiForm">
+			<h1>DATAREN bidez ESKAINTZAK BILATU</h1>
+
+			<div class="eremu-taldea">
+				<h:outputLabel for="bilaketa" value="Bilatu produktua (DATA):" styleClass="eremu-etiketa" />
+				<div class="botoi-taldea" style="margin-top: 0.35rem; margin-bottom: 0;">
+					<p:datePicker id="bilaketa"
+						value="#{DataBilaketaBean.pubDate}"
+						pattern="yyyy-MM-dd"
+						showIcon="true"
+						styleClass="data-lerroan" />
+					<p:commandButton value="Bilatu"
+						icon="pi pi-search"
+						action="#{DataBilaketaBean.searchSales}"
+						ajax="false" />
+				</div>
+			</div>
+
+			<p:dataTable id="produktuakTaula"
+				value="#{DataBilaketaBean.salesList}"
+				var="sale"
+				rendered="#{not empty DataBilaketaBean.salesList}"
+				emptyMessage="Ez da produkturik aurkitu.">
+
+				<p:column headerText="Izenburua">
+					<h:outputText value="#{sale.title}" />
+				</p:column>
+
+				<p:column headerText="Deskribapena">
+					<h:outputText value="#{sale.description}" />
+				</p:column>
+
+				<p:column headerText="Prezioa (€)">
+					<h:outputText value="#{sale.price} €" />
+				</p:column>
+
+				<p:column headerText="Argitalpen data">
+					<h:outputText value="#{sale.publicationDate}">
+						<f:convertDateTime pattern="yyyy-MM-dd" />
+					</h:outputText>
+				</p:column>
+
+				<p:column headerText="Ekintza">
+					<p:commandButton value="Xehetasunak"
+						icon="pi pi-eye"
+						action="#{ProduktuaBean.ikusiXehetasunak}"
+						rendered="#{not sale.erosita}"
+						ajax="false">
+						<f:setPropertyActionListener target="#{ProduktuaBean.selectedSale}"
+							value="#{sale}" />
+					</p:commandButton>
+				</p:column>
+			</p:dataTable>
+
+			<p:messages styleClass="mezu-errorea-soila" escape="false" />
+
+		</h:form>
+	</div>
+</h:body>
+</html>
