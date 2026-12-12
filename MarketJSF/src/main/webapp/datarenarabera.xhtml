@@ -55,7 +55,7 @@
 				<p:column headerText="Ekintza">
 					<p:commandButton value="Xehetasunak"
 						icon="pi pi-eye"
-						action="#{ProduktuaBean.ikusiXehetasunak}"
+						action="#{ProduktuaBean.joanDatatikXehetasunetara}"
 						rendered="#{not sale.erosita}"
 						ajax="false">
 						<f:setPropertyActionListener target="#{ProduktuaBean.selectedSale}"
@@ -65,6 +65,14 @@
 			</p:dataTable>
 
 			<p:messages styleClass="mezu-errorea-soila" escape="false" />
+			
+			<div class="botoi-taldea">
+                <p:commandButton value="Atzera"
+                                 icon="pi pi-arrow-left"
+                                 action="index"
+                                 immediate="true"
+                                 ajax="false" />
+            </div>
 
 		</h:form>
 	</div>

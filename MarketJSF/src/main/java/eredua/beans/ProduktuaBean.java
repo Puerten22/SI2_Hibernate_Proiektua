@@ -54,8 +54,23 @@ public class ProduktuaBean implements Serializable {
         return "error";
     }
 
-    public String atzera() {
+    private String itzuleraOrria = "/produktuakerosi.xhtml";
+
+    public String joanDatatikXehetasunetara() {
+        this.itzuleraOrria = "/datarenarabera.xhtml";
         return "ok";
+    }
+
+    public String joanErositikXehetasunetara() {
+        this.itzuleraOrria = "/produktuakerosi.xhtml";
+        return "ok";
+    }
+
+    public String atzera() {
+        if (this.itzuleraOrria == null || this.itzuleraOrria.isBlank()) {
+            return "/produktuakerosi.xhtml?faces-redirect=true";
+        }
+        return this.itzuleraOrria + "?faces-redirect=true";
     }
 
     public String erosi() {
@@ -164,4 +179,8 @@ public class ProduktuaBean implements Serializable {
     public void setSelectedSale(Sale selectedSale) {
         this.selectedSale = selectedSale;
     }
+    
+    
+    
+    
 }

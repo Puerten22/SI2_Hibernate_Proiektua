@@ -6,15 +6,11 @@ import java.io.Serializable;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
+import java.util.Calendar;
 import java.util.Date;
 
-import businessLogic.BLFacade;
-import domain.Sale;
 import eredua.ProduktuaHibernateDAO;
 import eredua.domeinua.Erabiltzailea;
-import exceptions.MustBeLaterThanTodayException;
-import exceptions.ParamNullException;
-import exceptions.SaleAlreadyExistException;
 import jakarta.enterprise.context.RequestScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
@@ -56,6 +52,15 @@ public class SalduBean implements Serializable {
         return null;
     }
 
+    private Date gaurkoEgunaHasieran() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
+    }
+
     public String createSale() {
         Erabiltzailea currentSeller = marketBean.getLogeatutakoErabiltzailea();
         if (currentSeller == null) {
@@ -72,6 +77,12 @@ public class SalduBean implements Serializable {
             return "error";
         }
 
+        if (this.pubDate.before(gaurkoEgunaHasieran())) {
+            FacesContext.getCurrentInstance().addMessage(null,
+                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Errorea: Datak gaurkoa edo beranduagokoa izan behar du.", null));
+            return "error";
+        }
+
         ProduktuaHibernateDAO dao = new ProduktuaHibernateDAO();
         if (dao.badagoProduktuaSalgai(this.title, this.description)) {
             FacesContext.getCurrentInstance().addMessage(null,
@@ -82,18 +93,6 @@ public class SalduBean implements Serializable {
         File tempFile = null;
         String fileName = null;
         try {
-            if (imageFile != null && imageFile.getSize() > 0) {
-                String submittedName = imageFile.getSubmittedFileName();
-                String extension = ".jpg";
-                if (submittedName != null && submittedName.contains(".")) {
-                    extension = submittedName.substring(submittedName.lastIndexOf("."));
-                }
-                tempFile = File.createTempFile("sale_", extension);
-                try (InputStream is = imageFile.getInputStream()) {
-                    Files.copy(is, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
-                }
-            }
-
             FacesContext facesContext = FacesContext.getCurrentInstance();
             File projectImagesDir = lortuSrcWebappImagesDir(facesContext);
             if (projectImagesDir != null && !projectImagesDir.exists()) {
@@ -106,27 +105,19 @@ public class SalduBean implements Serializable {
                 webImagesDir.mkdirs();
             }
 
-            fileName = (tempFile != null) ? tempFile.getName() : null;
-
-            try {
-                BLFacade facadeBL = FacadeBean.getBusinessLogic();
-                Sale created = facadeBL.createSale(
-                    this.title,
-                    this.description,
-                    this.status,
-                    this.price,
-                    this.pubDate,
-                    currentSeller.getEmail(),
-                    tempFile
-                );
-                if (created != null && created.getFile() != null) {
-                    fileName = created.getFile();
+            if (imageFile != null && imageFile.getSize() > 0) {
+                String submittedName = imageFile.getSubmittedFileName();
+                String extension = ".jpg";
+                if (submittedName != null && submittedName.contains(".")) {
+                    extension = submittedName.substring(submittedName.lastIndexOf("."));
                 }
-            } catch (SaleAlreadyExistException e) {
-                // MariaDB-n ez badago, aurrera jarraitzen du MariaDB-n sortzeko
-            }
 
-            if (tempFile != null && fileName != null) {
+                tempFile = File.createTempFile("sale_", extension);
+                try (InputStream is = imageFile.getInputStream()) {
+                    Files.copy(is, tempFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+                }
+                fileName = tempFile.getName();
+
                 if (projectImagesDir != null) {
                     File projectDest = new File(projectImagesDir, fileName);
                     Files.copy(tempFile.toPath(), projectDest.toPath(), StandardCopyOption.REPLACE_EXISTING);
@@ -150,14 +141,6 @@ public class SalduBean implements Serializable {
 
             return "ok";
 
-        } catch (ParamNullException e) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Errorea: Eremu guztiak bete behar dira.", null));
-            return "error";
-        } catch (MustBeLaterThanTodayException e) {
-            FacesContext.getCurrentInstance().addMessage(null,
-                new FacesMessage(FacesMessage.SEVERITY_ERROR, "Errorea: Datak gaurkoa edo beranduagokoa izan behar du.", null));
-            return "error";
         } catch (Exception e) {
             e.printStackTrace();
             FacesContext.getCurrentInstance().addMessage(null,
