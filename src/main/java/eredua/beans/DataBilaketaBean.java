@@ -73,8 +73,6 @@ public class DataBilaketaBean implements Serializable {
                 seller
             );
             s.setSaleNumber(p.getId());
-            s.setErosita(p.isErosita());
-            s.setEroslea(p.getEroslea());
 
             this.salesList.add(s);
         }
@@ -93,7 +91,13 @@ public class DataBilaketaBean implements Serializable {
         return "xehetasunak";
     }
 
-    
+    public String atzera() {
+        if (marketBean.getLogeatutakoErabiltzailea() != null) {
+            return "profila";
+        } else {
+            return "index";
+        }
+    }
 
     public Date getPubDate() { return pubDate; }
     public void setPubDate(Date pubDate) { this.pubDate = pubDate; }

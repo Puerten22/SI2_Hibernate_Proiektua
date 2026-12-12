@@ -62,8 +62,6 @@ public class ErosiBean implements Serializable {
                 seller
             );
             s.setSaleNumber(p.getId());
-            s.setErosita(p.isErosita());
-            s.setEroslea(p.getEroslea());
 
             this.salesList.add(s);
         }

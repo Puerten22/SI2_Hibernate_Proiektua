@@ -87,8 +87,6 @@ public class ProduktuaBean implements Serializable {
         );
 
         if (ok) {
-            this.selectedSale.setErosita(true);
-            this.selectedSale.setEroslea(currentBuyer.getEmail());
             return "ok";
         } else {
             FacesContext.getCurrentInstance().addMessage(null,
